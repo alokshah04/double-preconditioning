@@ -1,0 +1,60 @@
+checkpoints
+logs
+outputs
+.venv
+.pytest_cache
+
+# Experiment results and runtime logs
+results/
+MUJOCO_LOG.TXT
+
+# Scratch files
+scratch.txt
+scratch2.txt
+
+# Cluster job scripts
+run-job.sh
+
+# Sweep / analysis scripts not needed for public release
+scripts/sweep_lr.py
+scripts/sweep_lr.sh
+scripts/sweep_lr_muon.py
+scripts/plot_muon_comparison.py
+scripts/profile_flops.py
+scripts/run_all_comparisons.sh
+scripts/detect_plateau.py
+scripts/run_hyperparameter_sweep.py
+
+# Non-robomimic environments and datasets
+mip/envs/kitchen/
+mip/envs/pusht/
+mip/datasets/kitchen_dataset.py
+mip/datasets/pusht_dataset.py
+
+# Non-robomimic training scripts and configs
+examples/train_kitchen.py
+examples/train_pusht.py
+examples/process_dataset/process_kitchen_dataset.py
+examples/process_dataset/process_pusht_data.py
+examples/configs/task/kitchen_state.yaml
+examples/configs/task/pusht_base.yaml
+examples/configs/task/pusht_image.yaml
+examples/configs/task/pusht_keypoint.yaml
+examples/configs/task/pusht_state.yaml
+examples/test_training/
+
+# Toy experiments and notebooks
+toyexp/
+notebooks/
+
+# Internal tests not relevant to running the model
+tests/test_optimizer_parity.py
+
+# IDE / tool settings
+.claude/
+
+# Python bytecode
+__pycache__/
+*.pyc
+*.pyo
+*.pyd

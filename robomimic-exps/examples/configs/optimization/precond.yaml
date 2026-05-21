@@ -1,0 +1,20 @@
+# @package optimization
+defaults:
+  - default
+  - _self_
+
+# Enable right preconditioning optimizer
+use_precond: true
+
+# Preconditioner hyperparameters
+precond_damping: 1e-4  # Damping for preconditioner (larger = more stable but less aggressive)
+precond_damping_mode: "trace"  # "trace" (adaptive based on trace) or "constant" (fixed damping)
+precond_jitter_scale: 1e-4  # Jitter scale for Cholesky solve stability
+precond_max_backoff: 3  # Max backoff attempts for Cholesky decomposition
+precond_use_ema: false  # Use EMA for preconditioner stats (recommended for noisy gradients)
+precond_ema_betas: [0.9, 0.9]  # EMA betas for [gradient, covariance] if use_ema=true
+precond_approx_mode: "full"  # "auto" (blockdiag on GPU, full on CPU), "full", "blockdiag", "diag"
+precond_block_size: 128  # Block size for blockdiag approximation (only used if approx_mode="blockdiag" or "auto" on GPU)
+precond_sync_stats_ddp: true  # Sync stats across DDP ranks (set false if not using DDP)
+precond_trace_floor_damping: 1e-4  # Minimum value for trace-based damping
+precond_trace_floor_jitter: 1e-6  # Minimum value for trace-based jitter

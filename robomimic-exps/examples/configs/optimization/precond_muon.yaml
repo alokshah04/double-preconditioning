@@ -1,0 +1,14 @@
+# @package optimization
+defaults:
+  - default
+  - _self_
+
+optimizer_type: "muon"
+muon_momentum: 0.95
+weight_decay: 0.1  # Muon works well with higher weight decay
+use_precond: true
+precond_damping: 1e-4
+precond_damping_mode: "trace"
+precond_approx_mode: "full"
+precond_use_ema: false
+precond_ema_bias_correction: false

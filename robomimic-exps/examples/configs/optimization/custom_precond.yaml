@@ -1,0 +1,19 @@
+# @package optimization
+defaults:
+  - default
+  - _self_
+
+# Enable custom optimizer (built-in AdamW + right preconditioning with full Cholesky)
+use_custom_optimizer: true
+
+# Custom optimizer settings
+custom_precond_ema_rate: 0.9  # EMA rate for covariance statistics (0 = single-batch)
+custom_grad_ema_rate: 0.0  # EMA rate for gradient smoothing (0 = disabled)
+
+# Shared preconditioner settings (reused from precond config)
+precond_damping: 1e-4
+precond_damping_mode: "trace"
+precond_jitter_scale: 1e-4
+precond_max_backoff: 3
+precond_trace_floor_damping: 1e-4
+precond_trace_floor_jitter: 1e-6

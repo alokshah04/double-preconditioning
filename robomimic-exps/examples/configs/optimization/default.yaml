@@ -1,0 +1,58 @@
+# @package optimization
+defaults:
+  - _self_
+
+seed: 0
+loss_type: "flow"
+loss_scale: 0.1
+norm_type: "l2" # "l1", "l2"
+lr: 1e-4
+weight_decay: 1e-5
+num_steps: 1
+sample_mode: "zero"
+t_two_step: 0.9
+discrete_dt: 0.01
+grad_clip_norm: 10.0
+ema_rate: 0.995
+batch_size: 1024
+gradient_steps: 300000
+warmup_steps: 4000
+rampup_steps: 10000
+min_value: 0.0
+max_value: 1.0
+model_path: null
+interp_type: "linear"
+device: "cuda"
+use_compile: false
+compile_mode: null # Compile mode: null, "default", "reduce-overhead", "max-autotune"
+use_cudagraphs: false # Whether to use CUDA graphs (requires static shapes)
+auto_resume: true
+use_lr_scheduler: true # Whether to use cosine annealing LR scheduler (false = constant LR)
+lr_cosine_T_max: 20000 # Cosine restart period in steps (0 = use gradient_steps, i.e. no restarts)
+lr_T_mult: 1 # Multiplier for restart period (1 = fixed period, 2 = doubling periods)
+lr_eta_min_ratio: 0.0 # Minimum LR as ratio of peak LR (0.0 = decay to zero, matching CosineAnnealingLR)
+
+# Optimizer selection
+optimizer_type: "adamw"  # "adamw", "muon", or "custom"
+muon_momentum: 0.95  # Momentum for Muon optimizer
+
+# Custom optimizer settings
+use_custom_optimizer: false  # Use CustomOptimizer instead of AdamW + RightPrecondWrapper
+custom_precond_ema_rate: 0.9  # EMA rate for covariance statistics
+custom_grad_ema_rate: 0.0  # EMA rate for gradient smoothing (0 = disabled)
+
+# Preconditioner settings
+use_precond: false  # Whether to use right preconditioning
+precond_damping: 1e-4  # Damping for preconditioner
+precond_damping_mode: "trace"  # "trace" or "constant"
+precond_jitter_scale: 1e-4  # Jitter scale for Cholesky solve
+precond_max_backoff: 3  # Max backoff attempts for Cholesky
+precond_use_ema: false  # Use EMA for preconditioner stats
+precond_ema_betas: [0.95, 0.95]  # EMA betas for preconditioner
+precond_ema_bias_correction: true  # Bias correction for EMA stats (false = plain EMA)
+precond_approx_mode: "auto"  # "auto", "full", "blockdiag", "diag"
+precond_block_size: 128  # Block size for blockdiag approximation
+precond_sync_stats_ddp: true  # Sync stats across DDP ranks
+precond_trace_floor_damping: 1e-4  # Floor for trace-based damping
+precond_trace_floor_jitter: 1e-6  # Floor for trace-based jitter
+precond_include_film: false  # Include FiLM/AdaLN modulation layers in preconditioning
